@@ -15,7 +15,7 @@ export function BottomNav() {
 
   return (
     // pb-[env(safe-area-inset-bottom)] keeps the bar above the iPhone home indicator
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-zinc-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <ul className="mx-auto flex max-w-md justify-around">
         {TABS.map((tab) => {
           const active = pathname === tab.href;
@@ -24,7 +24,7 @@ export function BottomNav() {
               <Link
                 href={tab.href}
                 className={`flex flex-col items-center gap-0.5 py-2 text-xs transition-colors ${
-                  active ? "text-orange-400" : "text-zinc-400 hover:text-zinc-200"
+                  active ? "text-accent" : "text-muted hover:text-ink"
                 }`}
               >
                 <span className="text-xl" aria-hidden>

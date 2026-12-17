@@ -25,9 +25,9 @@ export function ListingCard({ listing }: Props) {
   const totalValue = listing.items.reduce((sum, i) => sum + i.priceUsd, 0);
 
   return (
-    <div className="rounded-2xl bg-zinc-900 p-4">
+    <div className="rounded-2xl bg-surface p-4">
       {/* Owner line */}
-      <p className="mb-2 text-sm text-zinc-400">
+      <p className="mb-2 text-sm text-muted">
         {listing.owner.name} · {listing.owner.completedTrades} trades
       </p>
 
@@ -54,7 +54,7 @@ export function ListingCard({ listing }: Props) {
           ⚠️ We check `!== null` for float instead of plain &&, because a float of 0
           is "falsy" and React would literally print "0" on the screen! */}
       {item.wear && (
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="mt-1 text-sm text-muted">
           {item.wear}
           {item.float !== null && <> · {item.float.toFixed(4)}</>}
         </p>
@@ -70,22 +70,28 @@ export function ListingCard({ listing }: Props) {
               src={extra.imageUrl}
               alt={extra.name}
               title={extra.name} // shows the name on hover
-              className="h-16 w-16 rounded-lg bg-zinc-800 object-contain"
+              className="h-16 w-16 rounded-lg bg-surface-2 object-contain"
             />
           ))}
-          <span className="text-sm text-zinc-400">+{extraItems.length} items</span>
+          <span className="text-sm text-muted">
+            +{extraItems.length} items
+          </span>
         </div>
       )}
 
       {/* Total value: for a bundle we say "Total", for a single item just the price.
           `condition ? A : B` is the TERNARY — an if/else that works inside JSX. */}
       <p className="mt-3 text-sm">
-        <span className="text-zinc-400">{isBundle ? "Total value:" : "Value:"}</span>{" "}
-        <span className="font-semibold text-green-400">{formatUsd(totalValue)}</span>
+        <span className="text-muted">
+          {isBundle ? "Total value:" : "Value:"}
+        </span>{" "}
+        <span className="font-semibold text-success">
+          {formatUsd(totalValue)}
+        </span>
       </p>
 
       <p className="mt-1 text-sm">
-        <span className="text-zinc-400">Looking for:</span> {listing.lookingFor}
+        <span className="text-muted">Looking for:</span> {listing.lookingFor}
       </p>
     </div>
   );

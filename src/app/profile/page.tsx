@@ -9,7 +9,7 @@ export default function ProfilePage() {
     <>
       <h1 className="mb-4 text-2xl font-bold">Profile</h1>
       {/* Reading the login cookie must wait for the real visitor, so that part sits in <Suspense>. The rest of the page (the title) shows instantly. */}
-      <Suspense fallback={<p className="text-zinc-400">Loading...</p>}>
+      <Suspense fallback={<p className="text-muted">Loading...</p>}>
         <LoginStatus />
       </Suspense>
     </>
@@ -22,10 +22,10 @@ async function LoginStatus() {
   if (!session) {
     return (
     <div className="flex flex-col gap-4">
-    <p className="text-zinc-400">Sign in to create listings and start trading.</p>
+    <p className="text-muted">Sign in to create listings and start trading.</p>
     <a 
       href="/api/auth/steam"
-      className="rounded-lg bg-zinc-100 px-4 py-3 text-center font-semibold text-zinc-900 hover:bg-white"
+      className="rounded-lg bg-ink px-4 py-3 text-center font-semibold text-bg hover:bg-white"
       >
         Sign in through Steam
       </a>
@@ -39,12 +39,12 @@ async function LoginStatus() {
 return (
   <div className="flex flex-col gap-4">
     <p className="font-semibold">Logged in</p>
-    <p className="text-sm text-zinc-400">
-      SteamID64: <span className="font-mono text-zinc-100">{session.steamId}</span>
+    <p className="text-sm text-muted">
+      SteamID64: <span className="font-mono text-ink">{session.steamId}</span>
     </p>
     {/* Logout is a POST form, so other sites can't log you out with a sneaky link. */}
     <form action="/api/auth/logout" method="POST">
-      <button className="rounded-lg bg-zinc-800 px-4 py-2 text-sm hover:bg-zinc-700">
+      <button className="rounded-lg bg-surface-2 px-4 py-2 text-sm hover:bg-surface-hover">
         Log Out
       </button>
     </form>
